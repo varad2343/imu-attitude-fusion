@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python packages
+        run: python -m pip install numpy scipy matplotlib pytest
+
+      - name: Install Cortex-M toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+
+      - name: Tests (shared library build, Python tests, Cortex-M0+ compile check)
+        run: python -m pytest
+
+      - name: Injected-bug (mutation) check
+        run: python tools/mutation_check.py
+
+      - name: Evaluation report
+        run: python tools/evaluate.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation
+          path: |
+            build/results.md
+            build/tilt_error.png
