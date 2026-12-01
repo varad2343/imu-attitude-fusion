@@ -1,5 +1,7 @@
 # imu-attitude-fusion
 
+![imu-attitude-fusion technical overview](docs/figure.jpg)
+
 Quaternion attitude estimation from a 6-axis IMU (gyroscope and accelerometer), written in C11 using only `float`. The C code is built as a shared library and tested from Python against synthetic IMU data whose true attitude is known exactly. Each fusion filter is compared with two baselines: gyro-only integration and accelerometer-only tilt.
 
 ## Features
